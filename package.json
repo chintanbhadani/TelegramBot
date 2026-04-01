@@ -1,0 +1,20 @@
+{
+  "name": "telegrambot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node index.js",
+    "telegram-test": "node src/telegram_bot.js --test",
+    "telegram-get-id": "node src/telegram_bot.js --get-id",
+    "telegram-listen": "node src/telegram_bot.js --listen"
+  },
+  "author": "Chintan Bhadani",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "dotenv": "^16.4.5"
+  }
+}
