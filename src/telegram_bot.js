@@ -11,6 +11,7 @@
 // =============================================================
 
 import fetch from "node-fetch";
+import { fetchCampaignReport } from "./amazon_ad.js";
 import * as dotenv from "dotenv";
 dotenv.config();
 
@@ -168,6 +169,7 @@ async function handleMessage(message) {
         response = "📖 <b>Available Commands:</b>\n\n" +
             "/status - Check bot status\n" +
             "/time - Get current server time\n" +
+            "/amazonreport - Get Amazon Ads Report 📊\n" +
             "/joke - Get a random joke 😂\n" +
             "/fact - Get a fun fact 💡\n" +
             "/roll - Roll a 6-sided die 🎲\n" +
@@ -178,6 +180,28 @@ async function handleMessage(message) {
         response = "✅ I am up and running perfectly!";
     } else if (text.startsWith("/time")) {
         response = `🕒 The current server time is: <b>${new Date().toLocaleString()}</b>`;
+    } else if (text.startsWith("/amazonreport")) {
+        try {
+            console.log("📊 Fetching Amazon Ads Report for Telegram request...");
+
+            // Send a quick "processing" message
+            await sendMessage("📊 <i>Analyzing Amazon Ads performance... please wait.</i>");
+
+            const result = await fetchCampaignReport({ targetACOS: 0.25 });
+
+            const s = result.summary;
+            response = `📊 <b>Amazon Ads Report Summary</b>\n\n` +
+                `• Total Spend: <b>${s.totalSpend}</b>\n` +
+                `• Total Sales: <b>${s.totalSales}</b>\n` +
+                `• Overall ACOS: <b>${s.overallACOS}</b>\n\n` +
+                `✅ <b>Winners:</b> ${s.winners} (raise bids)\n` +
+                `⚠️ <b>High ACOS:</b> ${s.highACOS} (lower bids)\n` +
+                `❌ <b>Zero Sales:</b> ${s.noSales} (negatives recommended)`;
+
+        } catch (err) {
+            console.error("❌ Amazon Report Error:", err.message);
+            response = `❌ <b>Failed to fetch Amazon report:</b>\n<i>${err.message}</i>\n\nEnsure your Amazon credentials are set correctly in .env!`;
+        }
     } else if (text.startsWith("/joke")) {
         const jokes = [
             "Why don't scientists trust atoms? Because they make up everything!",

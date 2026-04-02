@@ -5,16 +5,21 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node index.js",
+    "dev": "nodemon index.js",
     "telegram-test": "node src/telegram_bot.js --test",
     "telegram-get-id": "node src/telegram_bot.js --get-id",
-    "telegram-listen": "node src/telegram_bot.js --listen"
+    "telegram-listen": "node src/telegram_bot.js --listen",
+    "telegram-listen-dev": "nodemon src/telegram_bot.js --listen"
   },
   "author": "Chintan Bhadani",
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "node-fetch": "^3.3.2",
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
